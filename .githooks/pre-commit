@@ -1,0 +1,5 @@
+#!/bin/sh
+# Aanzetten: git config core.hooksPath .githooks
+set -e
+python3 controle/check.py
+if command -v gitleaks >/dev/null 2>&1; then gitleaks git --staged --no-banner --redact; fi
